@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GRIHAPRAVESHAM Smart Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #FCFBF7;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .cinzel {
+      font-family: 'Cinzel', serif;
+    }
+    .gold {
+      color: #C5A059;
+    }
+    .dark-gold {
+      color: #8E6F3E;
+    }
+    .bg-gold {
+      background-color: #C5A059;
+    }
+    .bg-dark-gold {
+      background-color: #8E6F3E;
+    }
+    .bg-cream {
+      background-color: #FCFBF7;
+    }
+    .menu-title {
+      font-size: 8vw;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      font-family: 'Cinzel', serif;
+      color: #C5A059;
+      text-shadow: 0 2px 8px #8E6F3E22;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      word-break: break-word;
+    }
+    @media (max-width: 400px) {
+      .menu-title {
+        font-size: 11vw;
+      }
+    }
+    @media (min-width: 600px) {
+      .menu-title {
+        font-size: 5vw;
+      }
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      border-radius: 9999px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+    .hidden-dev {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      opacity: 0.1;
+      z-index: 50;
+      background: #8E6F3E;
+      color: #fff;
+      border-radius: 9999px;
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .hidden-dev:hover { opacity: 0.7; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-cream">
+
+  <main id="main-content" class="flex-1 flex flex-col items-center justify-center w-full px-2">
+    <!-- Content will be injected here -->
+  </main>
+
+  <footer class="w-full text-center py-4 mt-8 border-t border-[#C5A059] bg-cream">
+    <div class="mb-2 text-base font-semibold gold">Event Managed By Aryan's Event Organisers</div>
+    <div class="flex flex-col items-center gap-2">
+      <a class="whatsapp-btn" href="https://wa.me/917019972422?text=Got%20your%20number%20from%20smart%20menu" target="_blank" rel="noopener">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12.004 2.003c-5.523 0-10 4.477-10 10 0 1.768.464 3.5 1.344 5.016l-1.41 5.164a1 1 0 0 0 1.23 1.23l5.164-1.41A9.963 9.963 0 0 0 12.004 22c5.523 0 10-4.477 10-10s-4.477-9.997-10-9.997zm0 18.001a7.963 7.963 0 0 1-4.09-1.16l-.292-.17-3.07.84.82-3.004-.19-.31A7.963 7.963 0 0 1 4.004 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8.004-8 8.004zm4.29-5.71c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.51.12-.15.23-.58.75-.71.9-.13.15-.26.17-.48.06-.23-.12-.97-.36-1.85-1.13-.68-.6-1.14-1.34-1.28-1.56-.13-.23-.01-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.4-.06-.12-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.61.28-.21.22-.8.78-.8 1.9 0 1.12.82 2.2.93 2.36.11.15 1.62 2.48 3.93 3.38.55.19.98.3 1.31.38.55.14 1.05.12 1.44.07.44-.07 1.36-.56 1.55-1.1.19-.54.19-1.01.13-1.1-.06-.09-.21-.15-.44-.27z"/></svg>
+        WhatsApp Abhilash
+      </a>
+      <a class="text-xs mt-2 underline dark-gold" href="https://wa.me/916363797685?text=I%20want%20a%20smart%20menu%20for%20my%20event" target="_blank" rel="noopener">
+        Powered by Blue Ticks Innovations PVT LTD
+      </a>
+    </div>
+  </footer>
+
+  <button id="dev-mode-btn" class="hidden-dev" onclick="toggleDevMode()">Dev Mode</button>
+
+  <script>
+    // === MENU ARRAYS (Updated with provided data) ===
+    const dinner24 = [
+      'Wet Tissue',
+      'Salt',
+      'Pickle',
+      'Toor Dall Chutney',
+      'Papad',
+      'Mix Veg Palyam',
+      'Veg Curry',
+      'Kaju Onion Pakoda',
+      'Kaju Peace Rice',
+      'Gravy',
+      'Phulkha',
+      'Cooked Rice',
+      'Mix Veg Sambar',
+      'Lemon Rasam',
+      'Curds'
+    ];
+    const breakfast25 = [
+      'Wet Tissue',
+      'Saigo Idli',
+      'MTR Sagu',
+      'Vada',
+      'Sambar',
+      'Upmau Pesarattu',
+      'Ginger Chutney',
+      'Ghee Pongal',
+      'Tamarind Goju',
+      'Kashi Halva',
+      'Ragi Halbai',
+      'Coffee',
+      'Tea',
+      'Water Bottle 300 ML'
+    ];
+    const brunch25 = [
+      'Pudina Amm Panna Juice',
+      'Blue Berry Milk Shake with Boba',
+      'Veg Lolipop + Sause'
+    ];
+    const lunch25 = [
+      'Wet Tissue',
+      'Pink Salt',
+      'Mango Pickle',
+      'Onion',
+      'Majige Manasinaki',
+      'Ghee',
+      'Tamboola',
+      'Bale Dindina Kosumbri',
+      'Mushroom Pepper Semi Gravy',
+      'Rajma Palyam',
+      'Banana Rava Fry',
+      'Habe Kadubu',
+      'Jamoon and Carrot Holige',
+      'Bili Holige',
+      'Hitakavars',
+      'Wet Dates Payasam',
+      'Brinjal Biryani (Donne)',
+      'Cooked Rice',
+      'Andhra Pappu',
+      'Madras Rasam',
+      'Curds',
+      'Sweet Beeda',
+      'Banana',
+      'Butter Scotch Ice Cream',
+      'Digestive Drink (Pineapple)'
+    ];
+    // === END MENU ARRAYS ===
+
+    // --- Utility: Format Date to Asia/Kolkata ---
+    function getISTDateObj(dateStr) {
+      // dateStr: '2026-01-24' or '2026-01-25'
+      return new Date(dateStr + 'T00:00:00+05:30');
+    }
+
+    // --- State Management ---
+    let devState = 0; // 0: normal, 1: Jan 24, 2: Jan 25
+    function toggleDevMode() {
+      devState = (devState + 1) % 3;
+      render();
+    }
+
+    // --- Fetch Time from World Time API ---
+    async function getKolkataTime() {
+      try {
+        const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Kolkata');
+        const data = await res.json();
+        return new Date(data.datetime);
+      } catch (e) {
+        // fallback: use local time + IST offset
+        const now = new Date();
+        const offset = 5.5 * 60 * 60 * 1000;
+        return new Date(now.getTime() + offset - now.getTimezoneOffset() * 60000);
+      }
+    }
+
+    // --- Countdown Renderer ---
+    function renderCountdown(targetDate, now) {
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        render();
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('main-content').innerHTML = `
+        <div class="flex flex-col items-center justify-center w-full h-[80vh] bg-[#C5A059]">
+          <div class="menu-title" style="color: #fff; text-shadow: 0 2px 8px #8E6F3E22;">GRIHAPRAVESHAM</div>
+          <div class="text-2xl md:text-3xl font-semibold mb-4 text-white">Event Starts In</div>
+          <div class="flex gap-4 md:gap-8 text-center">
+            <div>
+              <div class="text-5xl md:text-7xl font-bold text-white">${days}</div>
+              <div class="text-xs md:text-base font-semibold text-white">Days</div>
+            </div>
+            <div>
+              <div class="text-5xl md:text-7xl font-bold text-white">${hours}</div>
+              <div class="text-xs md:text-base font-semibold text-white">Hours</div>
+            </div>
+            <div>
+              <div class="text-5xl md:text-7xl font-bold text-white">${minutes}</div>
+              <div class="text-xs md:text-base font-semibold text-white">Minutes</div>
+            </div>
+            <div>
+              <div class="text-5xl md:text-7xl font-bold text-white">${seconds}</div>
+              <div class="text-xs md:text-base font-semibold text-white">Seconds</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Menu Renderer ---
+    function renderMenu(title, items) {
+      return `
+        <div class="w-full max-w-md mx-auto mb-8">
+          <div class="text-2xl md:text-3xl gold cinzel font-bold mb-2 text-center">${title}</div>
+          <ul class="bg-white/80 rounded-xl shadow p-4 text-base md:text-lg font-medium gold">
+            ${items.map(item => `<li class="border-b border-[#C5A059]/20 py-2 last:border-0">${item}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // --- Main Render Function ---
+    async function render() {
+      const main = document.getElementById('main-content');
+      let now;
+      if (devState === 0) {
+        now = await getKolkataTime();
+      } else {
+        now = devState === 1 ? getISTDateObj('2026-01-24') : getISTDateObj('2026-01-25');
+      }
+      const jan24 = getISTDateObj('2026-01-24');
+      const jan25 = getISTDateObj('2026-01-25');
+      const jan26 = getISTDateObj('2026-01-26');
+
+      // State logic
+      if ((devState === 0 && now < jan24) || devState === 0 && isNaN(now)) {
+        // Show countdown
+        renderCountdown(jan24, now);
+        setTimeout(render, 1000);
+      } else if ((devState === 0 && now >= jan24 && now < jan25) || devState === 1) {
+        // Show Jan 24 Dinner
+        main.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
+            <div class="menu-title">GRIHAPRAVESHAM</div>
+            ${renderMenu('DINNER (Jan 24)', dinner24)}
+          </div>
+        `;
+      } else if ((devState === 0 && now >= jan25 && now < jan26) || devState === 2) {
+        // Show Jan 25 menus
+        main.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
+            <div class="menu-title">GRIHAPRAVESHAM</div>
+            ${renderMenu('BREAKFAST (Jan 25)', breakfast25)}
+            ${renderMenu('BRUNCH (Jan 25)', brunch25)}
+            ${renderMenu('LUNCH (Jan 25)', lunch25)}
+          </div>
+        `;
+      } else {
+        // After event
+        main.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
+            <div class="menu-title">GRIHAPRAVESHAM</div>
+            <div class="text-xl gold font-semibold mt-8">Thank you for attending!</div>
+          </div>
+        `;
+      }
+    }
+
+    // --- Initialize ---
+    // Insert your menu arrays below (replace the empty arrays)
+    // Example:
+    // const dinner24 = ['Wet Tissue', 'Salt', ...];
+    // const breakfast25 = ['Wet Tissue', 'Saigo Idli', ...];
+    // const brunch25 = ['Pudina Amm Panna Juice', ...];
+    // const lunch25 = ['Wet Tissue', 'Pink Salt', ...];
+
+    // Call render on load
+    render();
+  </script>
+</body>
+</html>
